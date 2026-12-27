@@ -1,0 +1,9 @@
+---
+- import_playbook: playbooks/prepare-vm/main.yaml
+  tags: [prepare-vm]
+
+- import_playbook: playbooks/basic-service/main.yaml
+  tags: [basic-service]
+
+- import_playbook: playbooks/k8s-cluster/main.yaml
+  tags: [k8s]

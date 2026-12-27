@@ -1,4 +1,4 @@
-# roles/common/tasks/timezone.yml
+# roles/common/tasks/timezone.yaml
 ---
 - name: Set system timezone
   community.general.timezone:

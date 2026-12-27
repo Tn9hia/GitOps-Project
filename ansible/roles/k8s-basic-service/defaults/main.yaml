@@ -6,7 +6,7 @@ local_kubeconfig_path: "/tmp/k8s-basic-service-kubeconfig"
 local_cilium_values_path: "/tmp/k8s-basic-service-cilium-values.yaml"
 
 cilium_chart_repo_url: "https://helm.cilium.io/"
-cilium_chart_version: "1.20.0"
+# cilium_chart_version is set in inventories/<env>/group_vars/k8s.yaml
 
 cilium_k8s_service_port: "6443"
 

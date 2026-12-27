@@ -1,4 +1,4 @@
-# roles/common/tasks/dns.yml
+# roles/common/tasks/dns.yaml
 ---
 - name: Ensure systemd-resolved is installed
   apt:

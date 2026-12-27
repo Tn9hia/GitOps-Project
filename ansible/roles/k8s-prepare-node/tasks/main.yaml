@@ -1,0 +1,13 @@
+---
+# Component tags are declared here only; imported tasks inherit them.
+- name: Configure OS prerequisites
+  ansible.builtin.import_tasks: os.yaml
+  tags: k8s-os
+
+- name: Install container runtime
+  ansible.builtin.import_tasks: containerd.yaml
+  tags: k8s-containerd
+
+- name: Install Kubernetes packages
+  ansible.builtin.import_tasks: packages.yaml
+  tags: k8s-packages

@@ -1,0 +1,14 @@
+---
+# Use import_tasks (not include_tasks) so the tags reach the imported tasks.
+# Every add-on needs the kubeconfig: add its tag here as well.
+- name: Fetch kubeconfig
+  ansible.builtin.import_tasks: kubeconfig.yaml
+  tags: [k8s-cilium, k8s-argocd]
+
+- name: Install Cilium
+  ansible.builtin.import_tasks: cilium.yaml
+  tags: k8s-cilium
+
+- name: Install Argo CD
+  ansible.builtin.import_tasks: argocd.yaml
+  tags: k8s-argocd

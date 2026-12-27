@@ -1,18 +1,10 @@
 ---
-- name: Fetch admin kubeconfig from the control-plane node to the runner
-  fetch:
-    src: "{{ kubeconfig_path }}"
-    dest: "{{ local_kubeconfig_path }}"
-    flat: true
-  tags: k8s-basic-service
-
 - name: Render Cilium Helm values
   template:
     src: cilium-values.yaml.j2
     dest: "{{ local_cilium_values_path }}"
   delegate_to: localhost
   become: false
-  tags: k8s-basic-service
 
 - name: Install Cilium using Helm
   kubernetes.core.helm:
@@ -29,4 +21,3 @@
     update_repo_cache: true
   delegate_to: localhost
   become: false
-  tags: k8s-basic-service

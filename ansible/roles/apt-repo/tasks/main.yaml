@@ -153,5 +153,5 @@
 # # Setup nginx to serve aptly
 
 - name: Setup nginx
-  ansible.builtin.import_tasks: nginx.yml
+  ansible.builtin.import_tasks: nginx.yaml
   tags: [aptly, nginx, bootstrap]

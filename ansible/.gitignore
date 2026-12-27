@@ -1,6 +1,6 @@
 # Ansible Gitignore
 # Local configuration and sensitive data
-.vault_pass
+.vault_password
 
 # Documentation
 ansible_structure_annotated.html

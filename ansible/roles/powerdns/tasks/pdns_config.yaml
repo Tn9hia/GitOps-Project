@@ -1,4 +1,4 @@
-# roles/powerdns/tasks/pdns_config.yml
+# roles/powerdns/tasks/pdns_config.yaml
 ---
 - name: Remove default bind.conf backend
   ansible.builtin.command: mv /etc/powerdns/pdns.d/bind.conf /etc/powerdns/pdns.d/bind.conf.bk

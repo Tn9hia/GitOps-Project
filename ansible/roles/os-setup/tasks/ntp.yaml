@@ -1,4 +1,4 @@
-# roles/common/tasks/ntp.yml
+# roles/common/tasks/ntp.yaml
 ---
 - name: Install chrony
   apt:

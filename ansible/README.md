@@ -7,69 +7,69 @@
 ```
 ansible/
 ├── ansible.cfg                         # Engine config: forks, roles_path, vault_password_file
-├── requirements.yml                    # Galaxy collections & roles dependencies
-├── site.yml                            # Master playbook — entry point duy nhất
+├── requirements.yaml                   # Galaxy collections & roles dependencies
+├── site.yaml                           # Master playbook — entry point duy nhất
 │
 ├── inventory/                          # Danh sách máy + biến
-│   ├── hosts.yml                       # Khai báo host & group theo phase
+│   ├── hosts.yaml                      # Khai báo host & group theo phase
 │   ├── group_vars/
 │   │   ├── all/                        # Áp dụng cho MỌI host — single source of truth
-│   │   │   ├── 00_main.yml             # Lab metadata, registry URL, apt mirror
-│   │   │   ├── proxy.yml               # squid_host, proxy_url, no_proxy
-│   │   │   ├── dns.yml                 # dns_servers[], search_domain
-│   │   │   ├── ntp.yml                 # ntp_server, stratum
-│   │   │   ├── network.yml             # Subnets, service IPs, K8s VIPs
-│   │   │   ├── tls.yml                 # vault_addr, PKI mount, cert TTL
-│   │   │   └── secrets.yml             # Ansible-vault encrypted passwords
+│   │   │   ├── 00_main.yaml            # Lab metadata, registry URL, apt mirror
+│   │   │   ├── proxy.yaml              # squid_host, proxy_url, no_proxy
+│   │   │   ├── dns.yaml                # dns_servers[], search_domain
+│   │   │   ├── ntp.yaml                # ntp_server, stratum
+│   │   │   ├── network.yaml            # Subnets, service IPs, K8s VIPs
+│   │   │   ├── tls.yaml                # vault_addr, PKI mount, cert TTL
+│   │   │   └── secrets.yaml            # Ansible-vault encrypted passwords
 │   │   ├── foundation/                 # Vars cho group: squid, powerdns, ntpsec, aptly
 │   │   ├── platform/                   # Vars cho group: vault, gitlab, harbor, teleport
 │   │   ├── kubernetes/                 # Vars cho group: k8s version, pod CIDR, CNI
 │   │   ├── gitops/                     # Vars cho group: atlantis, argocd
 │   │   └── observability/              # Vars cho group: prometheus, grafana, loki
 │   └── host_vars/                      # Per-host override — ưu tiên cao hơn group_vars
-│       ├── squid-01.yml                # Dual-NIC config, override proxy_url=""
-│       ├── powerdns-01.yml
+│       ├── squid-01.yaml               # Dual-NIC config, override proxy_url=""
+│       ├── powerdns-01.yaml
 │       └── ...                         # 1 file / host
 │
 ├── playbooks/                          # Kịch bản triển khai theo phase
 │   ├── phase1-foundation/
-│   │   ├── squid.yml
-│   │   ├── powerdns.yml
-│   │   ├── ntpsec.yml
-│   │   └── aptly.yml
+│   │   ├── squid.yaml
+│   │   ├── powerdns.yaml
+│   │   ├── ntpsec.yaml
+│   │   └── aptly.yaml
 │   ├── phase2-platform/
-│   │   ├── vault.yml
-│   │   ├── gitlab.yml
-│   │   ├── harbor.yml
-│   │   └── teleport.yml
+│   │   ├── vault.yaml
+│   │   ├── gitlab.yaml
+│   │   ├── harbor.yaml
+│   │   └── teleport.yaml
 │   ├── phase3-kubernetes/
-│   │   ├── k8s-preflight.yml           # sysctl, swap off, kernel modules
-│   │   ├── k8s-cluster.yml
-│   │   ├── cilium.yml
-│   │   ├── longhorn.yml
-│   │   ├── traefik.yml
-│   │   └── haproxy.yml
+│   │   ├── k8s-preflight.yaml          # sysctl, swap off, kernel modules
+│   │   ├── k8s-cluster.yaml
+│   │   ├── cilium.yaml
+│   │   ├── longhorn.yaml
+│   │   ├── traefik.yaml
+│   │   └── haproxy.yaml
 │   ├── phase4-gitops/
-│   │   ├── atlantis.yml
-│   │   └── argocd.yml
+│   │   ├── atlantis.yaml
+│   │   └── argocd.yaml
 │   └── phase5-observability/
-│       ├── prometheus.yml
-│       ├── grafana.yml
-│       ├── loki.yml
-│       └── alertmanager.yml
+│       ├── prometheus.yaml
+│       ├── grafana.yaml
+│       ├── loki.yaml
+│       └── alertmanager.yaml
 │
 └── roles/                              # Logic cài đặt từng service
     ├── common/                         # Baseline — chạy đầu tiên trên MỌI host
     │   ├── tasks/
-    │   │   ├── main.yml
-    │   │   ├── proxy.yml               # /etc/environment, apt proxy
-    │   │   ├── dns.yml                 # systemd-resolved config
-    │   │   ├── ntp.yml                 # chrony config
-    │   │   ├── ca_trust.yml            # Install internal CA bundle
-    │   │   ├── sshd.yml                # Harden SSH
-    │   │   ├── sysctl.yml              # Kernel parameters
-    │   │   ├── ufw.yml                 # Baseline firewall deny-all
-    │   │   └── users.yml               # Ops user, sudo, SSH key
+    │   │   ├── main.yaml
+    │   │   ├── proxy.yaml              # /etc/environment, apt proxy
+    │   │   ├── dns.yaml                # systemd-resolved config
+    │   │   ├── ntp.yaml                # chrony config
+    │   │   ├── ca_trust.yaml           # Install internal CA bundle
+    │   │   ├── sshd.yaml               # Harden SSH
+    │   │   ├── sysctl.yaml             # Kernel parameters
+    │   │   ├── ufw.yaml                # Baseline firewall deny-all
+    │   │   └── users.yaml              # Ops user, sudo, SSH key
     │   ├── handlers/
     │   ├── defaults/
     │   ├── templates/
@@ -107,8 +107,8 @@ Config chính của Ansible engine. Định nghĩa số luồng xử lý song so
 [defaults]
 forks               = 10
 roles_path          = roles
-inventory           = inventory/hosts.yml
-vault_password_file = ~/.vault_pass
+inventory           = inventory/hosts.yaml
+vault_password_file = ~/.vault_password
 
 [ssh_connection]
 pipelining = True
@@ -119,7 +119,7 @@ ssh_args   = -o ControlMaster=auto -o ControlPersist=60s
 
 ---
 
-### `requirements.yml` — Galaxy dependencies
+### `requirements.yaml` — Galaxy dependencies
 
 Khai báo Ansible Galaxy collections cần cài trước khi chạy. Trong môi trường air-gap phải mirror collections vào aptly hoặc bundle sẵn.
 
@@ -135,27 +135,27 @@ collections:
 
 ---
 
-### `site.yml` — Master playbook
+### `site.yaml` — Master playbook
 
 Điểm khởi đầu duy nhất. Orchestrate toàn bộ các phase theo thứ tự. Không chứa task cụ thể — chỉ import playbook con.
 
 ```yaml
 ---
 - name: Apply common baseline to all hosts
-  import_playbook: playbooks/phase1-foundation/common.yml
+  import_playbook: playbooks/phase1-foundation/common.yaml
 
 - name: Phase 1 — Foundation services
-  import_playbook: playbooks/phase1-foundation/squid.yml
+  import_playbook: playbooks/phase1-foundation/squid.yaml
 
 - name: Phase 2 — Platform core
-  import_playbook: playbooks/phase2-platform/vault.yml
+  import_playbook: playbooks/phase2-platform/vault.yaml
 ```
 
-> Chạy từng phase: `ansible-playbook site.yml --tags phase1` hoặc `--limit foundation`
+> Chạy từng phase: `ansible-playbook site.yaml --tags phase1` hoặc `--limit foundation`
 
 ---
 
-### `inventory/hosts.yml` — Khai báo host & group
+### `inventory/hosts.yaml` — Khai báo host & group
 
 Danh sách tất cả VM, phân nhóm theo phase. Group name phải khớp với thư mục `group_vars/<group>/`.
 
@@ -197,7 +197,7 @@ Tách thành nhiều file theo concern — Ansible tự load toàn bộ. Đây l
 group_vars/all/  →  group_vars/<group>/  →  host_vars/<host>
 ```
 
-#### `proxy.yml`
+#### `proxy.yaml`
 
 ```yaml
 squid_host: "172.16.10.12"
@@ -212,7 +212,7 @@ proxy_env:
   no_proxy:    "{{ no_proxy }}"
 ```
 
-#### `dns.yml`
+#### `dns.yaml`
 
 ```yaml
 dns_servers:
@@ -223,7 +223,7 @@ dns_forward_zones:
   ".": "9.9.9.9"         # upstream qua Squid
 ```
 
-#### `ntp.yml`
+#### `ntp.yaml`
 
 ```yaml
 ntp_server:   "172.16.10.15"
@@ -233,7 +233,7 @@ ntp_rtcsync:  true
 ntp_fallback: []           # air-gap: không có external fallback
 ```
 
-#### `network.yml`
+#### `network.yaml`
 
 ```yaml
 isolated_cidr: "172.16.10.0/24"
@@ -253,7 +253,7 @@ k8s_api_vip:     "172.16.10.100"
 k8s_ingress_vip: "172.16.10.101"
 ```
 
-#### `tls.yml`
+#### `tls.yaml`
 
 ```yaml
 vault_addr:      "https://vault.lab.internal:8200"
@@ -267,10 +267,10 @@ tls_ca_cert:  "{{ tls_cert_dir }}/ca.crt"
 internal_ca_bundle: "/usr/local/share/ca-certificates/lab-ca.crt"
 ```
 
-#### `secrets.yml`
+#### `secrets.yaml`
 
 ```yaml
-# Tạo bằng: ansible-vault encrypt group_vars/all/secrets.yml
+# Tạo bằng: ansible-vault encrypt group_vars/all/secrets.yaml
 # Hoặc encrypt từng giá trị: ansible-vault encrypt_string 'value'
 
 vault_root_token:      !vault |
@@ -295,7 +295,7 @@ harbor_admin_password: !vault |
 Override biến cho từng host cụ thể. Ưu tiên cao hơn group_vars. Dùng khi 1 host có config đặc biệt — ví dụ Squid có 2 NIC.
 
 ```yaml
-# host_vars/squid-01.yml
+# host_vars/squid-01.yaml
 ansible_host: 172.16.10.12
 
 # Dual-homed interfaces
@@ -314,7 +314,7 @@ proxy_url: ""
 Mỗi playbook định nghĩa: chạy trên host group nào, áp dụng role nào, theo thứ tự nào.
 
 ```yaml
-# Cấu trúc điển hình — ví dụ phase2/vault.yml
+# Cấu trúc điển hình — ví dụ phase2/vault.yaml
 ---
 - name: Deploy HashiCorp Vault
   hosts: platform
@@ -334,14 +334,14 @@ Role quan trọng nhất. Inject proxy, DNS, NTP, CA trust vào mọi máy. Các
 
 ```
 tasks/
-├── proxy.yml      # /etc/environment, apt proxy config
-├── dns.yml        # systemd-resolved config
-├── ntp.yml        # chrony config từ ntp_server var
-├── ca_trust.yml   # install internal CA → update-ca-certificates
-├── sshd.yml       # harden SSH: disable root, key-only
-├── sysctl.yml     # kernel params: ip_forward, inotify...
-├── ufw.yml        # baseline deny-all firewall
-└── users.yml      # ops user, sudo, SSH key
+├── proxy.yaml     # /etc/environment, apt proxy config
+├── dns.yaml       # systemd-resolved config
+├── ntp.yaml       # chrony config từ ntp_server var
+├── ca_trust.yaml  # install internal CA → update-ca-certificates
+├── sshd.yaml      # harden SSH: disable root, key-only
+├── sysctl.yaml    # kernel params: ip_forward, inotify...
+├── ufw.yaml       # baseline deny-all firewall
+└── users.yaml     # ops user, sudo, SSH key
 ```
 
 > Thứ tự task quan trọng: `proxy` → `dns` → `ca_trust` → `ntp`. APT cần proxy để resolve, NTPSec dùng TLS nên cần CA trust trước.
@@ -355,28 +355,28 @@ Mỗi role lo đúng 1 service. Không hardcode giá trị — chỉ đọc bi�
 ```
 roles/<service>/
 ├── tasks/
-│   ├── main.yml        # entry point
-│   ├── install.yml     # cài package từ aptly mirror
-│   ├── configure.yml   # render template → config file
-│   └── service.yml     # start/enable systemd service
+│   ├── main.yaml       # entry point
+│   ├── install.yaml    # cài package từ aptly mirror
+│   ├── configure.yaml  # render template → config file
+│   └── service.yaml    # start/enable systemd service
 ├── handlers/
-│   └── main.yml        # restart service khi config thay đổi
+│   └── main.yaml       # restart service khi config thay đổi
 ├── defaults/
-│   └── main.yml        # default vars — bị override bởi group_vars
+│   └── main.yaml       # default vars — bị override bởi group_vars
 ├── templates/
 │   └── *.j2            # Jinja2 config templates
 └── meta/
-    └── main.yml        # role dependencies
+    └── main.yaml       # role dependencies
 ```
 
-> `defaults/main.yml` là fallback. `group_vars/all/` có độ ưu tiên cao hơn và sẽ override.
+> `defaults/main.yaml` là fallback. `group_vars/all/` có độ ưu tiên cao hơn và sẽ override.
 
 ---
 
 ## Luồng hoạt động
 
 ```
-site.yml
+site.yaml
   └─► import playbook theo phase
         └─► playbook chỉ định hosts + roles
               └─► roles đọc biến từ:

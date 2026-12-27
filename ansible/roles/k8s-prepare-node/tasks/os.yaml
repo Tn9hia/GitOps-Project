@@ -1,0 +1,92 @@
+---
+# OS prerequisites: hostname, common packages, swap, kernel modules, sysctl
+- name: Get current hostname
+  ansible.builtin.command: hostname
+  register: current_hostname
+  changed_when: false
+
+- name: Update 127.0.1.1 entry in /etc/hosts
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: '^127\.0\.1\.1\s+'
+    line: "127.0.1.1 {{ inventory_hostname }} {{ current_hostname.stdout }}"
+    insertafter: '^127\.0\.1\.1'
+    state: present
+
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}"
+
+- name: Update apt cache
+  apt:
+    update_cache: yes
+  when: ansible_facts['os_family'] == "Debian"
+
+# Off by default: enable with -e k8s_os_upgrade=true (one node at a time)
+- name: Upgrade all packages to the latest version
+  apt:
+    upgrade: dist
+  when:
+    - k8s_os_upgrade | bool
+    - ansible_facts['os_family'] == "Debian"
+
+# Install common packages
+- name: Install common packages
+  apt:
+    name:
+      - curl
+      - apt-transport-https
+      - ca-certificates
+      - software-properties-common
+      - gnupg
+      - lsb-release
+      - gpg
+    state: present
+
+# System configurations
+# Disable swap, load necessary kernel modules, set sysctl params
+- name: Disable swap immediately
+  command: swapoff -a
+  when: ansible_facts['swaptotal_mb'] > 0
+
+- name: Mask swap.target to prevent any swap backend from re-enabling
+  ansible.builtin.systemd:
+    name: swap.target
+    masked: yes
+    state: stopped
+
+- name: Remove zram-config if present (common on cloud images)
+  ansible.builtin.apt:
+    name: zram-config
+    state: absent
+  ignore_errors: true
+
+# Load kernel modules for K8s
+- name: Load kernel modules for K8s
+  modprobe:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - br_netfilter
+    - overlay
+
+- name: Persist kernel modules on boot
+  copy:
+    dest: /etc/modules-load.d/k8s.conf
+    content: |
+      br_netfilter
+      overlay
+    mode: "0644"
+
+- name: Set and persist sysctl params for K8s
+  sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/k8s.conf
+    state: present
+    reload: yes
+  loop:
+    # - { name: "net.ipv6.conf.all.disable_ipv6", value: 1 }
+    # - { name: "net.ipv6.conf.default.disable_ipv6", value: 1 }
+    - { name: "net.bridge.bridge-nf-call-iptables", value: 1 }
+    - { name: "net.ipv4.ip_forward", value: 1 }

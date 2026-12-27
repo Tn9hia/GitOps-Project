@@ -22,22 +22,22 @@
 
 # Install PostgreSQL as the backend database for PowerDNS
 - name: Install PostgreSQL
-  ansible.builtin.include_tasks: postgresql.yml
+  ansible.builtin.include_tasks: postgresql.yaml
 
 # Install PowerDNS and prerequisites packages
 - name: Install PowerDNS Authoritative Server
-  ansible.builtin.import_tasks: pdns-authoritative.yml
+  ansible.builtin.import_tasks: pdns-authoritative.yaml
 
 # Install dnsdist
 - name: Install dnsdist
-  ansible.builtin.include_tasks: pdns-dnsdist.yml
+  ansible.builtin.include_tasks: pdns-dnsdist.yaml
   when: enable_dist | bool
 
 - name: Install and config PostgreSQL
-  ansible.builtin.include_tasks: postgresql.yml
+  ansible.builtin.include_tasks: postgresql.yaml
 
 - name: Configure PowerDNS Authoritative Server
-  ansible.builtin.include_tasks: pdns_config.yml
+  ansible.builtin.include_tasks: pdns_config.yaml
 
 - name: Enable and start PowerDNS services
   ansible.builtin.systemd:

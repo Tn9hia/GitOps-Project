@@ -4,10 +4,13 @@
   become: true
   roles:
     - role: k8s-prepare-node
-  tags: [k8-prepare-node]
+  tags: [k8s-prepare-node]
 
 - name: Initialize the Kubernetes control plane (kubeadm init + join control-plane nodes)
   hosts: k8s_control_plane
+  # Joining nodes need facts from the bootstrap node, so keep hosts in lockstep
+  # (ansible.cfg defaults to strategy = free).
+  strategy: linear
   become: true
   roles:
     - role: k8s-init-cluster

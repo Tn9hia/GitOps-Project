@@ -144,13 +144,13 @@ ansible/
 ├── inventory/
 │   ├── hosts.ini              # Static inventory
 │   └── group_vars/
-│       ├── all.yml            # Variables chung cho tất cả host
-│       ├── infra_vms.yml      # Variables cho infra VM
-│       └── kubernetes.yml     # Variables cho K8s nodes
+│       ├── all.yaml           # Variables chung cho tất cả host
+│       ├── infra_vms.yaml     # Variables cho infra VM
+│       └── kubernetes.yaml    # Variables cho K8s nodes
 ├── playbooks/
-│   ├── common.yml             # Baseline OS config
-│   ├── hardening.yml          # SSH hardening
-│   └── site.yml               # Master playbook
+│   ├── common.yaml            # Baseline OS config
+│   ├── hardening.yaml         # SSH hardening
+│   └── site.yaml              # Master playbook
 └── roles/
     ├── common/                # Role: baseline config
     ├── hardening/             # Role: OS hardening
@@ -218,7 +218,7 @@ infra_vms
 kubernetes
 ```
 
-Tạo file `inventory/group_vars/all.yml`:
+Tạo file `inventory/group_vars/all.yaml`:
 
 ```yaml
 # Proxy settings
@@ -247,7 +247,7 @@ vault_secret_id: "{{ lookup('env', 'VAULT_SECRET_ID') }}"
 
 ## Playbook: Common Baseline
 
-Tạo `playbooks/common.yml` — áp dụng baseline config cho tất cả managed host:
+Tạo `playbooks/common.yaml` — áp dụng baseline config cho tất cả managed host:
 
 ```yaml
 - name: Common baseline configuration
@@ -352,7 +352,7 @@ Tạo `playbooks/common.yml` — áp dụng baseline config cho tất cả manag
 
 ## Playbook: SSH Hardening
 
-Tạo `playbooks/hardening.yml`:
+Tạo `playbooks/hardening.yaml`:
 
 ```yaml
 - name: SSH hardening
@@ -421,7 +421,7 @@ Tạo `playbooks/hardening.yml`:
 
 ## Playbook: Cài node_exporter
 
-Tạo `playbooks/node_exporter.yml` — cài node_exporter trên tất cả infra VM để Prometheus scrape:
+Tạo `playbooks/node_exporter.yaml` — cài node_exporter trên tất cả infra VM để Prometheus scrape:
 
 ```yaml
 - name: Cài đặt node_exporter
@@ -494,12 +494,12 @@ Tạo `playbooks/node_exporter.yml` — cài node_exporter trên tất cả infr
 
 ## Master Playbook
 
-Tạo `playbooks/site.yml` — chạy toàn bộ theo thứ tự:
+Tạo `playbooks/site.yaml` — chạy toàn bộ theo thứ tự:
 
 ```yaml
-- import_playbook: common.yml
-- import_playbook: hardening.yml
-- import_playbook: node_exporter.yml
+- import_playbook: common.yaml
+- import_playbook: hardening.yaml
+- import_playbook: node_exporter.yaml
 ```
 
 ---
@@ -516,22 +516,22 @@ source /etc/ansible/vault/approle.env
 ansible all_managed -m ping
 
 # Chạy baseline trên tất cả host
-ansible-playbook playbooks/common.yml
+ansible-playbook playbooks/common.yaml
 
 # Chạy hardening
-ansible-playbook playbooks/hardening.yml
+ansible-playbook playbooks/hardening.yaml
 
 # Chạy toàn bộ site
-ansible-playbook playbooks/site.yml
+ansible-playbook playbooks/site.yaml
 
 # Chạy chỉ trên một host cụ thể
-ansible-playbook playbooks/common.yml --limit vault
+ansible-playbook playbooks/common.yaml --limit vault
 
 # Dry run — không thay đổi thực sự
-ansible-playbook playbooks/site.yml --check --diff
+ansible-playbook playbooks/site.yaml --check --diff
 
 # Chạy chỉ một số task theo tag
-ansible-playbook playbooks/site.yml --tags ntp,dns
+ansible-playbook playbooks/site.yaml --tags ntp,dns
 ```
 
 ## Dùng Vault lookup trong playbook
@@ -573,7 +573,7 @@ run-ansible:
   image: registry.nghia.internal/infra/ansible:10.5.0
   script:
     - source /etc/ansible/vault/approle.env
-    - ansible-playbook playbooks/site.yml
+    - ansible-playbook playbooks/site.yaml
   only:
     - main
   when: manual

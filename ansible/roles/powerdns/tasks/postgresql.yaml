@@ -1,4 +1,4 @@
-# roles/powerdns/tasks/postgresql.yml
+# roles/powerdns/tasks/postgresql.yaml
 ---
 - name: Install PGDG repo helper
   ansible.builtin.apt:

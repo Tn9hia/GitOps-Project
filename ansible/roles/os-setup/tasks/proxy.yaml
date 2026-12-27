@@ -1,4 +1,4 @@
-# roles/common/tasks/proxy.yml
+# roles/common/tasks/proxy.yaml
 ---
 # Configure system proxy settings
 - name: Configure APT proxy (only if enabled)
