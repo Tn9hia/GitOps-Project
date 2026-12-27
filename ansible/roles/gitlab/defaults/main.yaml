@@ -4,9 +4,9 @@ gitlab_external_url: "https://gitlab.nghia.internal"
 gitlab_ssl_certificate: "/etc/gitlab/ssl/gitlab.nghia.internal.crt"
 gitlab_ssl_certificate_key: "/etc/gitlab/ssl/gitlab.nghia.internal.key"
 
-# Local, vault-encrypted source files (relative to the ansible/ directory)
-gitlab_ssl_certificate_src: "{{ playbook_dir }}/ssl/fullchain.pem"
-gitlab_ssl_certificate_key_src: "{{ playbook_dir }}/ssl/privkey.pem"
+# Source files on the Ansible runner, see certs/README.md
+gitlab_ssl_certificate_src: "{{ certs_dir }}/gitlab/fullchain.pem"
+gitlab_ssl_certificate_key_src: "{{ certs_dir }}/gitlab/privkey.pem"
 
 gitlab_letsencrypt_enable: false
 gitlab_registry_enable: false

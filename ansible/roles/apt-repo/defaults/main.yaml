@@ -16,7 +16,7 @@ aptly_mirror_name:
     gpg_key_id: "F6ECB3762474EDA9D21B7022871920D1991BC93"
 
 # nginx
-aptly_ssl_certificate_src: "{{ playbook_dir }}/ssl/fullchain.pem"
-aptly_ssl_certificate_key_src: "{{ playbook_dir }}/ssl/privkey.pem"
-aptly_ssl_certificate: "/etc/nginx/ssl/gitlab.crt"
-aptly_ssl_certificate_key: "/etc/nginx/ssl/gitlab.key"
+aptly_ssl_certificate_src: "{{ certs_dir }}/apt-repo/fullchain.pem"
+aptly_ssl_certificate_key_src: "{{ certs_dir }}/apt-repo/privkey.pem"
+aptly_ssl_certificate: "/etc/nginx/ssl/apt-repo.crt"
+aptly_ssl_certificate_key: "/etc/nginx/ssl/apt-repo.key"

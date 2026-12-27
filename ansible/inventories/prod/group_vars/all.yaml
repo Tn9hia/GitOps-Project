@@ -12,4 +12,5 @@ common_dns_servers:
 common_ntp_servers:
   - "{{ hostvars['ntp']['ansible_host'] }}"
 
-
+# TLS certificates on the Ansible runner, see certs/README.md
+certs_dir: "{{ inventory_dir }}/../../certs/prod"
